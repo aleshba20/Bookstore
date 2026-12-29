@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="theme-color" content="#f8f7f3">
+  <title>hikaya. — Owner dashboard preview</title>
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="store.js"></script>
+  <script defer src="admin.js"></script>
+</head>
+<body class="admin-body">
+  <main id="login" class="login-screen">
+    <div class="login-card">
+      <a href="index.html" class="wordmark">hikaya<span>.</span> <span lang="ar" dir="rtl">حكاية</span></a>
+      <h1>Owner dashboard</h1>
+      <p>This is a demonstration of the author's private workspace. Explore with sample data; real authentication will be connected before launch.</p>
+      <button id="demo-login" class="primary full">Open demo dashboard</button>
+      <a class="text-button back-link" href="index.html">Back to the bookstore</a>
+    </div>
+  </main>
+  <div id="admin-app" class="admin-layout" hidden>
+    <aside class="sidebar">
+      <a class="wordmark admin-brand" href="index.html">hikaya<span>.</span><span lang="ar" dir="rtl">حكاية</span></a>
+      <nav aria-label="Dashboard">
+        <button class="side-link" data-page="overview"><span class="side-icon" aria-hidden="true">⌂</span>Overview</button>
+        <button class="side-link active" data-page="books"><span class="side-icon" aria-hidden="true">▤</span>Books</button>
+        <button class="side-link" data-page="orders"><span class="side-icon" aria-hidden="true">□</span>Orders</button>
+        <button class="side-link" data-page="settings"><span class="side-icon" aria-hidden="true">⚙</span>Settings</button>
+      </nav>
+      <button class="side-link signout" id="signout"><span class="side-icon" aria-hidden="true">↪</span>Exit demo</button>
+    </aside>
+    <div class="admin-main">
+      <header class="admin-header"><p>Store <span>/</span> <strong id="crumb">Books</strong></p><a class="secondary compact" href="index.html" target="_blank" rel="noopener">View storefront ↗</a></header>
+      <div class="admin-content">
+        <div class="demo-notice">Demo mode · Changes stay in this browser. No live payments or private customer data.</div>
+        <section id="admin-page" aria-live="polite"></section>
+      </div>
+    </div>
+  </div>
+  <dialog id="book-dialog" class="admin-drawer">
+    <form id="book-form">
+      <div class="drawer-head"><h2 id="editor-title">Add a book</h2><button type="button" class="close" id="close-editor" aria-label="Close book editor">×</button></div>
+      <div class="fields">
+        <label for="title">Book title *</label><input id="title" name="title" maxlength="100" required>
+        <label for="description">Description *</label><textarea id="description" name="description" maxlength="650" required rows="3"></textarea>
+        <label for="price">Price (QAR) *</label><input id="price" name="price" type="number" min="0.01" max="99999" step="0.01" placeholder="e.g. 49.00" required>
+        <label for="cover">Book cover *</label><label class="upload-box" for="cover"><span class="upload-icon">↑</span><span id="cover-label">Upload book cover</span><small>PNG, JPG or WEBP · max 5 MB</small><input type="file" id="cover" accept="image/png,image/jpeg,image/webp"></label>
+        <label for="pdf">E-book PDF *</label><label class="upload-box" for="pdf"><span class="upload-icon">↑</span><span id="pdf-label">Upload PDF</span><small>PDF · max 20 MB in this demo</small><input type="file" id="pdf" accept="application/pdf"></label>
+        <label for="sample">Free sample PDF (optional)</label><label class="upload-box" for="sample"><span class="upload-icon">↑</span><span id="sample-label">Upload sample PDF</span><small>PDF · max 10 MB</small><input type="file" id="sample" accept="application/pdf"></label>
+        <p class="form-error" id="editor-error" role="alert" hidden></p>
+      </div>
+      <div class="drawer-actions"><button type="submit" class="secondary" value="draft">Save draft</button><button type="submit" class="primary" value="published">Publish book</button></div>
+    </form>
+  </dialog>
+  <div class="toast" id="toast" role="status" hidden></div>
+</body>
+</html>

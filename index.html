@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Hikaya — an independent digital poetry bookshop.">
+  <meta name="theme-color" content="#f8f7f3">
+  <title>hikaya. — Poetry in digital form</title>
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="store.js"></script>
+  <script defer src="shop.js"></script>
+</head>
+<body class="storefront">
+  <header class="shop-header wrap">
+    <a class="wordmark" href="index.html">hikaya<span>.</span> <span lang="ar" dir="rtl">حكاية</span></a>
+    <nav aria-label="Main navigation"><a href="index.html" aria-current="page">Home</a><a href="#books">The book</a><button class="nav-button" id="about-button">About</button></nav>
+    <button class="bag-button icon-button" id="cart-button" aria-label="Open shopping bag"><span class="bag-icon" aria-hidden="true"></span><span id="cart-count" class="cart-count" hidden>0</span></button>
+  </header>
+  <main class="wrap">
+    <section id="books" aria-label="Featured e-book" class="product">
+      <div class="cover-frame"><img id="hero-cover" src="assets/book.webp" alt="Cream poetry paperback resting on warm linen and a neutral surface"></div>
+      <div class="product-info">
+        <p class="category">Poetry · Digital edition</p>
+        <h1 id="book-title">The things we never said.</h1>
+        <p class="arabic" lang="ar" dir="rtl" id="arabic-title">ما لم نقله</p>
+        <p class="description" id="book-description">Poems on love, loss, and the quiet things we carry.</p>
+        <p class="price" id="book-price">QAR 49.00</p>
+        <button class="primary full" id="buy-button">Buy e-book</button>
+        <button class="text-button sample-link" id="sample-button">Read a free sample</button>
+        <p class="format-detail">Digital PDF (e-book) · Instant download after purchase.</p>
+      </div>
+    </section>
+    <section class="collection" id="collection" hidden><h2>More to read</h2><div class="book-grid" id="book-grid"></div></section>
+    <section class="quote"><p>There are words that stay with us, even when the people do not.</p></section>
+  </main>
+  <footer class="wrap shop-footer"><a class="wordmark small" href="index.html">hikaya<span>.</span> <span lang="ar" dir="rtl">حكاية</span></a><span>Poetry in digital form</span></footer>
+  <dialog id="sample-dialog" class="dialog sample-dialog">
+    <div class="dialog-head"><p class="category">A free sample</p><button class="close" data-close aria-label="Close sample">×</button></div>
+    <div id="sample-content"></div>
+  </dialog>
+  <dialog id="about-dialog" class="dialog">
+    <div class="dialog-head"><h2>About hikaya.</h2><button class="close" data-close aria-label="Close about">×</button></div>
+    <p>Hikaya means a story. This independent digital bookshop is a quiet home for poetry about love, heartbreak and the feelings we struggle to put into words.</p>
+    <p class="muted">This is a concept storefront. The author, book content and prices are placeholders for the preview.</p>
+    <button class="primary full" data-close>Back to the book</button>
+  </dialog>
+  <dialog id="cart-dialog" class="dialog cart-dialog">
+    <div class="dialog-head"><h2 id="cart-title">Your bag</h2><button class="close" data-close aria-label="Close shopping bag">×</button></div>
+    <div id="cart-content"></div>
+  </dialog>
+  <div class="toast" id="toast" role="status" hidden></div>
+  <noscript>Please enable JavaScript to explore the storefront.</noscript>
+</body>
+</html>
