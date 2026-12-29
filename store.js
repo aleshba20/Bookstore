@@ -8,6 +8,22 @@
   function get(key,fallback){try{const v=localStorage.getItem(key);return v===null?fallback:JSON.parse(v)}catch{return local[key]??fallback}}
   function put(key,value){local[key]=value;try{localStorage.setItem(key,JSON.stringify(value))}catch(e){throw new Error('Browser storage is unavailable or full. Please use a normal browser window and try again.')}window.dispatchEvent(new CustomEvent('hikaya-data',{detail:key}))}
   function books(){return get(keys.books,[{...initial}])}
+  // Only canonical HTTPS Gumroad product URLs are accepted. Discard untrusted parameters.
+  function normalizeGumroadUrl(value){
+    if(typeof value!=='string'||!value.trim())return null;
+    try{
+      const u=new URL(value.trim());
+      if(u.protocol!=='https:'||u.username||u.password||u.port||!(/^(?:[a-z0-9-]+\.)?gumroad\.com$/i.test(u.hostname))||!(/^\/l\/[a-zA-Z0-9_-]+\/?$/.test(u.pathname)))return null;
+      u.pathname=u.pathname.replace(/\/$/,'');u.hash='';u.search='';u.searchParams.set('wanted','true');
+      return u.href;
+    }catch{return null}
+  }
+  function checkoutUrl(book){
+    if(!book)return null;
+    const links=window.HIKAYA_PAYMENTS?.productLinks??{};
+    const published=Object.prototype.hasOwnProperty.call(links,book.id)?links[book.id]:null;
+    return normalizeGumroadUrl(published)||normalizeGumroadUrl(book.gumroadUrl);
+  }
   function orders(){return get(keys.orders,[])}
   function cart(){return get(keys.cart,[])}
   const price=n=>new Intl.NumberFormat('en-QA',{style:'currency',currency:'QAR',currencyDisplay:'code',minimumFractionDigits:2}).format(Number(n)).replace(/\u00a0/g,' ');
@@ -26,5 +42,5 @@
   async function cover(img,book){try{img.src=(await url(book.cover))||'assets/book.webp'}catch{img.src='assets/book.webp'}img.alt='Cover of '+book.title}
   function show(d){if(!d.open)d.showModal()}
   function bindClose(){document.querySelectorAll('[data-close]').forEach(b=>b.addEventListener('click',()=>b.closest('dialog').close()));document.querySelectorAll('dialog').forEach(d=>d.addEventListener('click',e=>{if(e.target===d){let r=d.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)d.close()}}))}
-  window.Hikaya={keys,initial,books,orders,cart,saveBooks:v=>put(keys.books,v),saveOrders:v=>put(keys.orders,v),saveCart:v=>put(keys.cart,v),saveFile,getFile,url,download,price,id,toast,el,button,cover,show,bindClose};
+  window.Hikaya={keys,initial,books,orders,cart,normalizeGumroadUrl,checkoutUrl,saveBooks:v=>put(keys.books,v),saveOrders:v=>put(keys.orders,v),saveCart:v=>put(keys.cart,v),saveFile,getFile,url,download,price,id,toast,el,button,cover,show,bindClose};
 })();

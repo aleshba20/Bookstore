@@ -158,3 +158,10 @@ dialog::backdrop{background:#27262470;backdrop-filter:blur(3px)}
 @media(max-width:940px){.shop-header nav{gap:23px}.header-tools{gap:8px}.admin-portal-link{padding:8px 10px}}
 @media(max-width:730px){.shop-header{grid-template-columns:1fr auto}.header-tools{grid-row:1;grid-column:2}.header-tools .bag-button{width:35px}.admin-portal-link{font-size:12px;min-height:36px;padding:7px 9px}}
 @media(max-width:370px){.header-tools{gap:4px}.admin-portal-link{padding:6px 7px}.shop-header .wordmark{font-size:23px}.header-tools .bag-button{width:29px}}
+
+/* Official Gumroad overlay entry retains the shop's native CTA styling. */
+.gumroad-checkout{display:flex;align-items:center;justify-content:center;text-decoration:none}
+.checkout-disclosure,.field-help{font-size:13px;color:var(--muted);line-height:1.45;margin:7px 0 0}
+.fields .field-help{margin:0 0 3px;font-size:12px}
+.book-cell-detail{display:flex;flex-direction:column;gap:5px}
+.checkout-status{font-size:12px;color:var(--muted);font-weight:400}

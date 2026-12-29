@@ -7,8 +7,10 @@
   <meta name="theme-color" content="#f8f7f3">
   <title>hikaya. — Poetry in digital form</title>
   <link rel="stylesheet" href="styles.css">
+  <script defer src="payment-config.js"></script>
   <script defer src="store.js"></script>
   <script defer src="shop.js"></script>
+  <script defer src="https://gumroad.com/js/gumroad.js"></script>
 </head>
 <body class="storefront">
   <header class="shop-header wrap">
@@ -29,8 +31,10 @@
         <p class="description" id="book-description">Poems on love, loss, and the quiet things we carry.</p>
         <p class="price" id="book-price">QAR 49.00</p>
         <button class="primary full" id="buy-button">Buy e-book</button>
+        <a class="primary full gumroad-checkout" id="gumroad-buy" data-gumroad-single-product="true" hidden>Buy e-book</a>
         <button class="text-button sample-link" id="sample-button">Read a free sample</button>
-        <p class="format-detail">Digital PDF (e-book) · Instant download after purchase.</p>
+        <p class="format-detail" id="format-detail">Digital PDF (e-book) · Instant download after purchase.</p>
+        <p class="checkout-disclosure" id="checkout-disclosure" hidden>Secure payment and digital delivery via Gumroad. Final price shown at checkout.</p>
       </div>
     </section>
     <section class="collection" id="collection" hidden><h2>More to read</h2><div class="book-grid" id="book-grid"></div></section>

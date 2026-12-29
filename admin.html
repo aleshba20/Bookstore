@@ -7,6 +7,7 @@
   <meta name="theme-color" content="#f8f7f3">
   <title>hikaya. — Owner dashboard preview</title>
   <link rel="stylesheet" href="styles.css">
+  <script defer src="payment-config.js"></script>
   <script defer src="store.js"></script>
   <script defer src="admin.js"></script>
 </head>
@@ -47,7 +48,10 @@
         <label for="description">Description *</label><textarea id="description" name="description" maxlength="650" required rows="3"></textarea>
         <label for="price">Price (QAR) *</label><input id="price" name="price" type="number" min="0.01" max="99999" step="0.01" placeholder="e.g. 49.00" required>
         <label for="cover">Book cover *</label><label class="upload-box" for="cover"><span class="upload-icon">↑</span><span id="cover-label">Upload book cover</span><small>PNG, JPG or WEBP · max 5 MB</small><input type="file" id="cover" accept="image/png,image/jpeg,image/webp"></label>
-        <label for="pdf">E-book PDF *</label><label class="upload-box" for="pdf"><span class="upload-icon">↑</span><span id="pdf-label">Upload PDF</span><small>PDF · max 20 MB in this demo</small><input type="file" id="pdf" accept="application/pdf"></label>
+        <label for="gumroad-url">Gumroad product link (optional)</label>
+        <input id="gumroad-url" name="gumroad-url" type="url" placeholder="https://yourname.gumroad.com/l/your-book" autocomplete="off">
+        <p class="field-help">Leave blank for simulated checkout. A valid product link opens real Gumroad checkout in this browser only. Set the book price and upload the paid PDF in Gumroad for real sales.</p>
+        <label for="pdf">E-book PDF (required for demo checkout)</label><label class="upload-box" for="pdf"><span class="upload-icon">↑</span><span id="pdf-label">Upload PDF</span><small>PDF · max 20 MB in this demo</small><input type="file" id="pdf" accept="application/pdf"></label>
         <label for="sample">Free sample PDF (optional)</label><label class="upload-box" for="sample"><span class="upload-icon">↑</span><span id="sample-label">Upload sample PDF</span><small>PDF · max 10 MB</small><input type="file" id="sample" accept="application/pdf"></label>
         <p class="form-error" id="editor-error" role="alert" hidden></p>
       </div>
